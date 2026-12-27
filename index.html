@@ -6,7 +6,7 @@
 <title>انهار سليمان | في ذكراها</title>
 <meta name="description" content="صفحة تذكارية لستّي انهار سليمان رحمها الله — آيات عن الرحمة، دعاء، الفاتحة، وصور وكلمات من العيلة.">
 <meta name="theme-color" content="#faf5ec">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="noindex">
 <meta property="og:type" content="website">
 <meta property="og:title" content="انهار سليمان | في ذكراها">
 <meta property="og:description" content="اللهم ارحمها واغفر لها واجعل قبرها روضة من رياض الجنة.">
@@ -204,6 +204,7 @@ a{color:inherit}
 .field textarea{min-height:104px;resize:vertical}
 .field input:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(194,160,82,.16)}
 .mem-form .btn{justify-self:start}
+.mem-wa{display:inline-flex;margin:0 0 26px;text-align:center}
 .mem-list{display:grid;gap:14px}
 .mem{position:relative;border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;
   background:linear-gradient(180deg,#fffdf8,var(--cream-2));box-shadow:var(--shadow);animation:pop .8s cubic-bezier(.2,.7,.2,1)}
@@ -679,6 +680,8 @@ footer .wrap{position:relative;z-index:2}
         <button class="btn" type="submit"><span class="star">۞</span> أضف كلمتك</button>
       </form>
 
+      <a class="btn ghost mem-wa" id="memWa" href="https://wa.me/201144912455" target="_blank" rel="noopener"><span class="star">۞</span> ابعت كلمتك لمروان على واتساب</a>
+
       <div class="mem-list" id="memList" aria-live="polite"></div>
       <p class="empty" id="memEmpty">لسه مفيش كلمات… كن أول واحد يكتب حاجة عنها.</p>
       <p class="mem-hint">الكلمات بتتحفظ على الجهاز اللي بتكتب منه.</p>
@@ -817,6 +820,23 @@ footer .wrap{position:relative;z-index:2}
       burst(form.querySelector('.btn'), 20);
       list.firstChild && list.firstChild.scrollIntoView({behavior:'smooth', block:'center'});
     });
+  }
+
+  var waBtn = document.getElementById('memWa');
+  function waUpdate(){
+    if(!waBtn) return;
+    var tEl = document.getElementById('memText'), nEl = document.getElementById('memName');
+    var t = (tEl && tEl.value || '').trim();
+    var n = (nEl && nEl.value || '').trim();
+    var msg = t ? (t + (n ? '\n— ' + n : '')) : '';
+    waBtn.href = 'https://wa.me/201144912455' + (msg ? '?text=' + encodeURIComponent(msg) : '');
+  }
+  if(waBtn){
+    ['memName','memText'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el){ el.addEventListener('input', waUpdate); el.addEventListener('change', waUpdate); }
+    });
+    waUpdate();
   }
 
   function burst(el, n){
